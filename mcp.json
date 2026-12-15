@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "refinkit": {
+      "url": "https://www.refinkit.com/api/mcp"
+    }
+  }
+}

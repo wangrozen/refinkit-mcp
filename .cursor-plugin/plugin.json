@@ -1,0 +1,15 @@
+{
+  "name": "refinkit",
+  "displayName": "RefinKit",
+  "version": "0.1.0",
+  "description": "Engineering calculations for refining and petrochemicals, available through RefinKit MCP.",
+  "author": {
+    "name": "Rozen Wang"
+  },
+  "homepage": "https://www.refinkit.com",
+  "repository": "https://github.com/wangrozen/refinkit-mcp",
+  "license": "MIT",
+  "keywords": ["refinkit", "mcp", "refining", "petrochemical", "engineering calculations"],
+  "logo": "assets/logo.png",
+  "mcpServers": "./mcp.json"
+}
