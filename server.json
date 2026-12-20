@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.wangrozen/refinkit",
+  "title": "RefinKit",
+  "description": "Refining and petrochemical engineering calculations for AI agents over MCP.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.refinkit.com/en/mcp",
+  "repository": {
+    "url": "https://github.com/wangrozen/refinkit-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://www.refinkit.com/icon-512x512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.refinkit.com/api/mcp"
+    }
+  ]
+}
