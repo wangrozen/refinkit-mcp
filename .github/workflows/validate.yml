@@ -1,0 +1,64 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check JSON syntax, versions, endpoint and required files
+        run: |
+          python3 - <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          errors = []
+          endpoint = "https://www.refinkit.com/api/mcp"
+
+          def load(path):
+              p = Path(path)
+              if not p.is_file():
+                  errors.append(f"missing file: {path}")
+                  return None
+              try:
+                  return json.loads(p.read_text(encoding="utf-8"))
+              except json.JSONDecodeError as e:
+                  errors.append(f"invalid JSON in {path}: {e}")
+                  return None
+
+          server = load("server.json")
+          load("mcp.json")
+          plugin = load(".cursor-plugin/plugin.json")
+
+          if server is not None and plugin is not None:
+              sv, pv = server.get("version"), plugin.get("version")
+              if sv != pv:
+                  errors.append(f"version mismatch: server.json={sv!r}, .cursor-plugin/plugin.json={pv!r}")
+              else:
+                  print(f"versions match: {sv}")
+
+          for path in ("server.json", "mcp.json"):
+              p = Path(path)
+              if p.is_file() and endpoint not in p.read_text(encoding="utf-8"):
+                  errors.append(f"{endpoint} not found in {path}")
+
+          for path in ("LICENSE", "README.md"):
+              if not Path(path).is_file():
+                  errors.append(f"missing file: {path}")
+
+          if errors:
+              for e in errors:
+                  print(f"::error::{e}")
+              sys.exit(1)
+          print("All checks passed.")
+          PY
