@@ -1,4 +1,6 @@
 # RefinKit MCP Server
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-wangrozen-refinkit-mcp-1ed0e8fc/badge.svg)](https://www.tensorblock.co/mcp/servers/github-wangrozen-refinkit-mcp-1ed0e8fc)
+
 
 RefinKit provides standards-backed engineering calculations for refining and petrochemicals. This repository holds the RefinKit plugin configuration for Cursor and the connection details for any MCP client that supports remote servers.
 
